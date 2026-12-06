@@ -18,9 +18,14 @@ English → **language 1** → **language 2** → **language 3** → English.
 
 State the chain in the output.
 
-## 2. Prepare the text
+## 2. Prepare the hop pages
 
-Number each sentence with a tag such as `[S1]`, `[S2]`. Translation engines carry the tags through, so each returned sentence lines up with its original. Translate in paragraph-sized chunks, so each engine has the context a real reader's engine would have.
+Readers translate the document in their browser, so the round trip runs on a web page too.
+
+- Build a plain HTML page from the document. Declare its language on the root element: `<html lang="en">`. The browser uses this to decide what to offer.
+- Keep headings as headings. Put each paragraph in a `<p>` and each sentence in a `<span id="S1">`, `<span id="S2">`, and so on.
+- Also start each sentence's text with its tag, `[S1]`. If the browser merges the spans, the tags still line up each returned sentence with its original.
+- For each later hop, build a new page from the previous hop's translated text, with the same ids and `lang` set to that hop's language (`lang="ko"`, `lang="fr"`).
 
 Leave these out of scoring. They are not drift:
 
@@ -28,17 +33,47 @@ Leave these out of scoring. They are not drift:
 - Code, URLs, file names, and citations
 - **Direct quotations.** Flag a quotation that breaks, but do not rewrite it. Suggest a paraphrase around it or a short gloss instead.
 
-## 3. Run the engines
+## 3. Run the browsers
 
-The checklist calls for **Google Translate and Bing (Microsoft) Translator**. They fail differently. A passage that drifts on both is a stronger finding than one that drifts on one. Use tier 1 if this surface supports it. If not, ask the author to choose tier 2 or tier 3, and recommend tier 2 for a high-stakes document. Record which tier ran.
+The checklist calls for the translation **built into Chrome (Google) and Edge (Microsoft)**, because that is what readers use. The two engines fail differently. A passage that drifts in both browsers is a stronger finding than one that drifts in one.
 
-1. **Real engines.** If you have a translation tool or API access to Google Cloud Translation and Microsoft Translator, run the full chain on both. This is the test the checklist describes.
-2. **Author runs it.** Give the author the chain, the numbered text, and the two engines' web addresses: translate.google.com and bing.com/translator. Ask them to run each hop by pasting the output of one hop into the next. They paste back each engine's final English. This is the original manual practice, and it tests the real engines.
-3. **Model hops, as a fallback.** Start a separate sub-agent for **each hop**, using whatever isolated-agent facility the harness provides. Each one receives only the previous hop's text and this instruction: "Translate this literally into [language], the way a machine translation engine would. Do not smooth, correct, or improve it. Keep every [S#] tag." The final hop must never see the English original. If it does, it recalls the original instead of translating, and the drift disappears.
+Try tier 1 first. If this surface cannot drive a browser, or the author says no, ask the author to choose tier 2 or tier 3. Recommend tier 2 for a high-stakes document. Record which tier ran.
 
-Tier 3 under-reports drift. A model translates more gracefully than Google or Bing, so treat its findings as a floor, not the full count. Tell the author so.
+### Tier 1: drive the author's browser, with permission
 
-**No sub-agents and no translation tool:** use tier 2. Do not translate the chain yourself in this context. You cannot hide the original from yourself, so the result would look stable when it is not.
+If the harness can control a browser on the author's computer, ask the author first. Put it in one message, in plain words:
+
+> May I open Chrome (and Edge, if you have it) and use its built-in Translate on this document? I'll open a page holding the text on your computer, translate it through [the chain], and read back what comes out. Page translation sends the text to Google (Chrome) or Microsoft (Edge), just as it will when your reader translates it. I may change the browser's translation language for a step, and I'll set it back afterwards.
+
+Wait for a yes. Do not ask, and go straight to tier 3, if the document carries classification or sensitivity markings that bar sending it to an outside service. Stage 5 reviews markings, but they bind here already.
+
+With permission:
+
+1. **Use the author's installed Chrome and Edge.** Not a browser bundled with an automation tool: open-source Chromium builds do not include built-in translation, so they cannot mimic the reader.
+2. **Turn on translation** if it is off, in the browser's language settings (the option that offers to translate pages).
+3. **Open the hop page.** If the browser will not translate a local file, serve the pages from the author's own computer (localhost). Never upload the document to a public site to get it translated.
+4. **Translate it** with the browser's own control: the translate icon in the address bar, the Translate item in the main menu, or right-click, then Translate. Choose the hop's target language.
+   - Browsers often hide translation for a page already in a language you read. If so, set the browser's translate-into language to the hop's language for this step. Restore the original setting when the chain is done, and tell the author what you changed.
+5. **Wait until the page stops changing**, then read the translated text of each sentence id. Build the next hop's page from it.
+6. **Run the whole chain in Chrome, then again in Edge.** If only one browser is installed, run it there and say so.
+7. **Clean up.** Close the tabs you opened, delete the hop pages, and stop any local server.
+
+Do not swap in Chrome's on-device translation API for scripts. It may use a different model from page translation, so it may not show what the reader sees.
+
+### Tier 2: the author runs it
+
+Give the author the chain and the hop-1 page (or the numbered text). Offer two ways:
+
+- **In their own Chrome and Edge**, using Translate on each hop page. Exact, but slow: they paste each hop's translated text back so you can build the next page.
+- **Faster:** paste through translate.google.com and bing.com/translator, one hop at a time. These run the same engine families as the browsers, though the output can differ slightly. They paste back each engine's final English.
+
+### Tier 3: model hops, as a fallback
+
+Start a separate sub-agent for **each hop**, using whatever isolated-agent facility the harness provides. Each one receives only the previous hop's text and this instruction: "Translate this literally into [language], the way a browser's built-in translation would. Do not smooth, correct, or improve it. Keep every [S#] tag." The final hop must never see the English original. If it does, it recalls the original instead of translating, and the drift disappears.
+
+Tier 3 under-reports drift. A model translates more gracefully than Chrome or Edge, so treat its findings as a floor, not the full count. Tell the author so.
+
+**No sub-agents:** use tier 2. Do not translate the chain yourself in this context. You cannot hide the original from yourself, so the result would look stable when it is not.
 
 ## 4. Compare and rank
 
@@ -53,7 +88,7 @@ Set each returned sentence beside its original. Judge **editorial intent**, not 
 
 In the stage output, use the words **break**, **clunk**, and **nit**, not P0–P2. P1 and P2 already name the pre-review stages (Audience and First read), so the P labels would be ambiguous.
 
-**Rank worst first.** Order by severity, then by how far the return strayed. A passage that drifted on both engines ranks above one that drifted on one.
+**Rank worst first.** Order by severity, then by how far the return strayed. A passage that drifted in both browsers ranks above one that drifted in one.
 
 **Find the cause** of every break and clunk in the original sentence. Name it in a few words. Common causes:
 
@@ -72,14 +107,14 @@ If an intermediate hop is readable to you, note which hop broke the passage. Tha
 
 Give a **current/potential** pair for every break and clunk. Run each potential through the same chain, on the same tier, and report whether it comes back stable. A rewrite that drifts again is not a fix. Try once more, or tell the author the passage needs a human translator's eye.
 
-On tier 2, give the author the potentials to run with the next resubmission. On tier 3, run them yourself through fresh hops.
+On tier 1, run the potentials through the browsers again, each inside its paragraph so the engine has context. On tier 2, give the author the potentials to run with the next resubmission. On tier 3, run them yourself through fresh hops.
 
 Nits get no potential. List them so the author can see the engine's word choices.
 
 ## Completion criteria — assess each
 
 - [ ] Chain stated, with language 1 matching the brief's reader language.
-- [ ] Tier recorded (real engines / author ran it / model hops). If model hops, each hop ran isolated and the floor caveat was given.
+- [ ] Tier recorded (browser driven / author ran it / model hops). If browser driven, the author gave permission first, and any changed browser setting was restored. If model hops, each hop ran isolated and the floor caveat was given.
 - [ ] Every sentence compared for editorial intent; proper nouns, code, citations, and quotations excluded from scoring.
 - [ ] Drifted passages ranked worst first: break, then clunk, then nit.
 - [ ] Every break and clunk has a named cause and a current/potential pair.
@@ -90,12 +125,12 @@ Nits get no potential. List them so the author can see the engine's word choices
 ```
 Translation round trip
 Chain: English → [L1] → [L2] → [L3] → English
-Tier: [real engines: Google + Bing / author ran it / model hops — floor, under-reports drift]
+Tier: [browser driven: Chrome + Edge / author ran it: browsers or web translators / model hops — floor, under-reports drift]
 Result: [n] break · [n] clunk · [n] nit · [n] stable of [total] sentences
 
 Breaks:
 1. [S#] Current:  "…"
-        Returned: "…"   (Google / Bing / both; broke at [hop] if known)
+        Returned: "…"   (Chrome / Edge / both; broke at [hop] if known)
         Cause:    [e.g., negated hedge]
         Potential: "…"  → re-run: [stable / drifted]
 Clunks:

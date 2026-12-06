@@ -70,7 +70,7 @@
 \[ \] You’ve read the paper backwards to catch typos.  
 \[ \] You’ve critically reviewed the six-words-or-less title and it makes sense? What about the document title (filename)?  
 \[ \] If the product is likely to be machine-translated, run a translation round trip: English → language 1 → language 2 → language 3 → English.  
-	\[ \] Run the chain in Google Translate, then again in Bing (Microsoft) Translator. Engines fail differently.  
+	\[ \] Use the translation built into readers’ browsers: run the chain in Chrome’s Translate (Google), then again in Edge’s (Microsoft). Engines fail differently.  
 	\[ \] Language 1 is the reader’s language. Languages 2 and 3 differ from English and each other (e.g., English → Korean → French → German → English).  
 	\[ \] Compare each returned passage to the original. Does it keep the same words, or at least the same editorial intent?  
 	\[ \] Rank drifted passages by severity, worst first:  

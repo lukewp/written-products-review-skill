@@ -2,7 +2,7 @@
 name: written-products-review
 description: Review a written product — an insights report, brief, memo, or presentation — through a multi-stage quality-gate process before it goes to its reader. Use when the user wants a report/brief/memo/deck reviewed, edited, or checked before delivery; when they ask "review this product / is this ready to send / run the checklist on this"; or when they want a rigorous editorial pass on analytic or client-facing writing. Based on the Insights Report Checklist (v6) by Luke Peterson.
 license: CC-BY-4.0 (content) and MIT (code). The bundled DIA Style Manual is public domain; see references/NOTICE.md.
-compatibility: Agent Skills standard. Works in Claude (claude.ai, Claude Code, Cowork) and ChatGPT/Codex. Fresh eyes uses a sub-agent where the harness has one.
+compatibility: Agent Skills standard. Works in Claude (claude.ai, Claude Code, Cowork) and ChatGPT/Codex. Fresh eyes uses a sub-agent where the harness has one. The translation round trip drives the author's Chrome or Edge, with permission, where the harness can control a browser.
 metadata:
   version: "0.3.0"
   author: "Luke Peterson"
