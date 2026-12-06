@@ -51,6 +51,10 @@ Challenge vague answers. "Leadership" is not a reader — a specific person or r
    - If the reader is in the intelligence community or the document is an analytic product, recommend DIA. If it's a press release, media advisory, or public-facing communications piece, recommend AP. Otherwise default to General.
    - The user can also provide their own style guide as an overlay on any standard.
 
+10. **Translation.** Will the reader likely read this through machine translation? If so, into which language(s)?
+   - Recommend "no" unless the context suggests otherwise: a reader abroad, a multinational audience, a foreign counterpart, or a public page with international traffic.
+   - A named language turns on the translation round trip in Stage 4. That language becomes the first hop.
+
 ## Building the brief
 
 After each answer, update the brief immediately. The user should see it growing, not receive it as a surprise at the end.
@@ -68,6 +72,7 @@ Present the brief in this format after each update:
 **Priority:** [why this work was prioritized]
 **Significance:** [why the reader will care]
 **Style standard:** [General / DIA / AP Style] + [user overlay if provided]
+**Translation:** [no / yes — reader language(s)]
 ```
 
 Omit fields not yet answered. As each field fills in, the brief takes shape.
@@ -76,7 +81,7 @@ Omit fields not yet answered. As each field fills in, the brief takes shape.
 
 The gate passes when:
 
-1. All 8 brief fields are populated (Reader and Span merge into one field; Style standard has a value).
+1. All 9 brief fields are populated (Reader and Span merge into one field; Style standard and Translation have values).
 2. The user has confirmed the complete brief is accurate.
 3. No fields contain vague language that would prevent a reviewer from evaluating the document against this audience.
 4. Style standard is one of General, DIA, or AP Style (plus optional user overlay).

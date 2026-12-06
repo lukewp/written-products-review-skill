@@ -19,7 +19,7 @@ A custom GPT followed in 2023. It worked, and it struggled: nothing held it to t
 | 1 | **Analysis & strategic insight** — does it answer the question and advise the decision? |
 | 2 | **Organization** — executive summary first, logical structure, assert–support–analyze |
 | 3 | **Line-by-line** — style rules, sentence length, *current/potential* edit pairs |
-| 4 | **Read aloud** — readability, awkward phrasing, title and filename |
+| 4 | **Read aloud** — readability, awkward phrasing, title and filename; a translation round trip if the reader will use machine translation |
 | 5 | **Sensitivity** — nothing scandalous or embarrassing; classification marking |
 | 6 | **Fresh eyes** — a blind sub-agent reads the document cold; compare to P2's highlights |
 | 7 | **Packaging** — fonts, image resolution, links, page numbers |

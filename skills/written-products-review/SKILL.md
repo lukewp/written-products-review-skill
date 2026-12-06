@@ -4,7 +4,7 @@ description: Review a written product — an insights report, brief, memo, or pr
 license: CC-BY-4.0 (content) and MIT (code). The bundled DIA Style Manual is public domain; see references/NOTICE.md.
 compatibility: Agent Skills standard. Works in Claude (claude.ai, Claude Code, Cowork) and ChatGPT/Codex. Fresh eyes uses a sub-agent where the harness has one.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   author: "Luke Peterson"
 ---
 
@@ -20,7 +20,7 @@ Before starting, confirm these files exist next to this `SKILL.md`. Paths are re
 
 - `references/insights-report-checklist.md`
 - `references/audience.md` and `references/first-read.md`
-- `references/01-analysis.md` through `references/10-publishing.md`
+- `references/01-analysis.md` through `references/10-publishing.md`, plus `references/04-translation-round-trip.md`
 - `references/style-rules.md`, `references/ap-style-rules.md`, and `references/DIA-style-quick-reference.md`
 
 If any are missing, **stop**. Tell the user: "The written-products-review skill was installed without its reference files, so it can't run its stages. Reinstall it from the packaged zip (`written-products-review.zip`) rather than through plugin sync." Do not review from memory.
@@ -50,7 +50,7 @@ Never advance without all three. Never auto-apply edits — surface findings; th
 | 1 | **Analysis & strategic insight** | `references/01-analysis.md` | Every analysis item assessed. |
 | 2 | **Organization** | `references/02-organization.md` | Structure assessed against the five-section contemplation. |
 | 3 | **Line-by-line** | `references/03-line-edit.md` | Every flagged line presented as a **current/potential** pair. |
-| 4 | **Read aloud** | `references/04-read-aloud.md` | Readability pass + title/filename check done. |
+| 4 | **Read aloud** | `references/04-read-aloud.md` | Readability pass + title/filename check done; **round trip** run if the brief names a reader language. |
 | 5 | **Sensitivity** | `references/05-sensitivity.md` | Every sensitivity flag surfaced. |
 | 6 | **Fresh eyes** | `references/06-fresh-eyes.md` | Sub-agent summary compared to the P2 highlights. |
 | 7 | **Packaging** | `references/07-packaging.md` | Format validation complete. |
@@ -82,6 +82,7 @@ These compact terms anchor consistent behavior. Use them exactly.
 - **brief** — the audience artifact built in P1. The single source of truth for *who this is for and why*. Every later stage may assume it exists and reference it.
 - **highlights** — the positive-first output of P2. What was great, flagged on the first read. Returns in Stage 6.
 - **current/potential** — the diff format for line-level edits (Stage 3). Show the author the current text and a potential rewrite, side by side. This is the standard format whenever the skill proposes a specific rewrite anywhere.
+- **round trip** — the Stage 4 translation check, run only when the brief says the reader will use machine translation. English goes through three languages and back; each passage is compared to the original and ranked **break**, **clunk**, or **nit**, worst first.
 - **fresh eyes** — the Stage 6 sub-agent that has never seen the document and receives no prior review history. Its job: summarize the document cold.
 
 ## Style branching
