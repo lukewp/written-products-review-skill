@@ -12,7 +12,8 @@
 \[ \] What specific questions did they ask us to address?  
 \[ \] What is an update or other topic you’re familiar with and they need to know about?  
 \[ \] Why did we choose to prioritize this work above other work?  
-\[ \] Why will the reader find this work significant?
+\[ \] Why will the reader find this work significant?  
+\[ \] Will the reader likely read this through machine translation? If so, into which language(s)?
 
 # Quietly read the product through once
 
@@ -67,7 +68,15 @@
 \[ \] You have wiped prior reviews of this product from your mind and have read out loud to yourself.  
 \[ \] It sounds conversational: you’ve flagged awkward language for clarity and none remain.  
 \[ \] You’ve read the paper backwards to catch typos.  
-\[ \] You’ve critically reviewed the six-words-or-less title and it makes sense? What about the document title (filename)?
+\[ \] You’ve critically reviewed the six-words-or-less title and it makes sense? What about the document title (filename)?  
+\[ \] If the product is likely to be machine-translated, run a translation round trip: English → language 1 → language 2 → language 3 → English.  
+	\[ \] Use the translation built into readers’ browsers: run the chain in Chrome’s Translate (Google), then again in Edge’s (Microsoft). Engines fail differently.  
+	\[ \] Language 1 is the reader’s language. Languages 2 and 3 differ from English and each other (e.g., English → Korean → French → German → English).  
+	\[ \] Compare each returned passage to the original. Does it keep the same words, or at least the same editorial intent?  
+	\[ \] Rank drifted passages by severity, worst first:  
+P0 (break): the return is unintelligible, or its meaning is reversed or changed (a different actor, number, or level of certainty). Fix before release.  
+P1 (clunk): the meaning survives, but the return is complex or cumbersome. The original misses our plain-language target. Rewrite it.  
+P2 (nit): a synonym replaced the original word, and readability did not suffer. No fix needed.
 
 # Fifth Review: Sensitivity Check
 

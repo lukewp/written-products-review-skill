@@ -18,6 +18,7 @@ written-products-review/
 │   ├── 02-organization.md # Review 2: structure checklist + 5-section template
 │   ├── 03-line-edit.md    # Review 3: line-by-line rules + current/potential format
 │   ├── 04-read-aloud.md   # Review 4: readability analysis + title check
+│   ├── 04-translation-round-trip.md # Review 4, conditional: translation round trip (loaded only if the brief names a reader language)
 │   ├── 05-sensitivity.md  # Review 5: sensitivity flags + classification check
 │   ├── 06-fresh-eyes.md   # Review 6: sub-agent pattern + comparison protocol
 │   ├── 07-packaging.md    # Review 7: format validation checklist
@@ -47,7 +48,7 @@ The SKILL.md defines the gate protocol. Each stage reference file defines its sp
 
 ### Completion criteria examples
 
-- **P1 (Audience):** brief artifact complete — all 8 fields populated via sequential interview, user confirms the brief is accurate. Gate: brief confirmed.
+- **P1 (Audience):** brief artifact complete — all 9 fields populated via sequential interview, user confirms the brief is accurate. Gate: brief confirmed.
 - **Review 1 (Analysis):** every checklist item assessed with pass/fail + commentary. Gate: assessment complete, user confirms.
 - **Review 3 (Line-edit):** every flagged issue presented as current/potential pair. Gate: all flags surfaced, user confirms.
 - **Review 6 (Fresh eyes):** sub-agent summary produced and compared to P2 highlights. Gate: comparison presented, user confirms alignment.
@@ -90,6 +91,7 @@ The brief is a structured document produced during P1 that persists across the e
 - **Priority**: why this work was prioritized above other work
 - **Significance**: why the reader will find this work significant
 - **Style standard**: which style ruleset governs this review (see Branching below)
+- **Translation**: whether the reader will likely use machine translation, and into which language(s). A named language turns on the Stage 4 round trip.
 
 Every stage reference file can assume the brief exists and point to it. The brief is also the input to the stage 6 fresh-eyes sub-agent (along with the current document).
 
