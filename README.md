@@ -35,7 +35,7 @@ Stages 1–3 load a style ruleset chosen in the brief: **General** (Smart Brevit
 
 ## Install
 
-**On claude.ai or the Claude desktop app, upload the zip.** Download `written-products-review.zip` from the latest [skill-check run's artifacts](https://github.com/lukewp/written-products-review-skill/actions/workflows/skill-check.yml) (or build it: `python3 scripts/package-skill.py build`), then go to Customize → Skills → upload. As of October 2026, skills installed through plugin sync on claude.ai arrive as `SKILL.md` alone, without their `references/` folder, and the skill cannot run its stages (ADR 0002). The skill's Step 0 detects this and says so.
+**On claude.ai or the Claude desktop app, upload the zip.** Download `written-products-review.zip` from the latest [skill-check run's artifacts](https://github.com/lukewp/written-products-review-skill/actions/workflows/skill-check.yml) (or build it: `python3 scripts/package-skill.py build`), then upload it, with no unzipping or editing. Either upload slot accepts it: Customize → Skills, or Claude's plugin uploader. The plugin uploader needs a plugin manifest, so the zip carries one (`skills/written-products-review/.claude-plugin/plugin.json`, with `"skills": "./"`), and the folder's own `SKILL.md` is the plugin's only skill. As of October 2026, skills installed through plugin sync on claude.ai arrive as `SKILL.md` alone, without their `references/` folder, and the skill cannot run its stages (ADR 0002). The skill's Step 0 detects this and says so.
 
 **ChatGPT desktop, Codex, and the OpenAI API** read the same skill format. Copy `skills/written-products-review/` into `~/.codex/skills/`, install it as a plugin (the root `plugin.json` is in the portable format), or upload the zip to the OpenAI Skills API.
 

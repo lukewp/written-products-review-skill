@@ -4,7 +4,7 @@ description: Review a written product — an insights report, brief, memo, or pr
 license: CC-BY-4.0 (content) and MIT (code). The bundled DIA Style Manual is public domain; see references/NOTICE.md.
 compatibility: Agent Skills standard. Works in Claude (claude.ai, Claude Code, Cowork) and ChatGPT/Codex. Fresh eyes uses a sub-agent where the harness has one. The translation round trip drives the author's Chrome or Edge, with permission, where the harness can control a browser.
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
   author: "Luke Peterson"
 ---
 

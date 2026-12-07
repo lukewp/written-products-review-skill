@@ -1,6 +1,6 @@
 {
   "name": "written-products-review",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "A multi-stage review process for written products \u2014 insights reports, briefs, memos, presentations. Twelve quality gates, from audience brief to publication. Based on the Insights Report Checklist by Luke Peterson.",
   "author": {
     "name": "Luke Peterson"
