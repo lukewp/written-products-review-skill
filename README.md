@@ -68,12 +68,12 @@ The checklist stays canonical at the repo root (ADR 0001). `sync` copies it into
 
 ## Status
 
-**v6 implemented; validation in progress.** The skill is structurally complete — `SKILL.md` plus all twelve stage files — and derives from checklist v6. It is being validated against a corpus of real documents, and the checklist continues to evolve; a v7 is in progress.
+**v6.1 implemented; validation in progress.** The skill is structurally complete — `SKILL.md` plus all twelve stage files — and derives from checklist v6.1. It is being validated against a corpus of real documents, and the checklist continues to evolve; a v7 is in progress.
 
 ## Repo layout
 
 ```
-insights-report-checklist.md   ← the checklist (v6). Canonical. See ADR 0001.
+insights-report-checklist.md   ← the checklist (v6.1). Canonical. See ADR 0001.
 skills/
   written-products-review/
     SKILL.md                     process skeleton, gate protocol, stage index
@@ -84,7 +84,7 @@ skills/
 docs/
   roadmap.md                     milestones and acceptance criteria
   adr/                           architectural decision records
-  checklist-history/             the lineage: v4, v5, v6 as they shipped
+  checklist-history/             the lineage: v4, v5, v6, v6.1 as they shipped
   vision/                        architecture rationale + interactive vision board
 fixtures/                        scaffold for the test corpus
 ```
