@@ -18,6 +18,7 @@ The skill is also wanted in ChatGPT and Codex, which read the same Agent Skills 
 - Fresh eyes is worded generically, with a same-context fallback for surfaces that have no sub-agents.
 - The repo carries both `.claude-plugin/plugin.json` and a portable root `plugin.json`, plus `agents/openai.yaml` for ChatGPT.
 - The recommended claude.ai install is the zip from `package-skill.py build`.
+- *(Added 2026-12-07.)* Claude's plugin uploader now refuses a zip unless it holds `.claude-plugin/plugin.json` or a top-level `SKILL.md`; a `SKILL.md` inside one wrapper folder is accepted only by the skill uploader. The skill folder therefore carries its own `.claude-plugin/plugin.json` with `"skills": "./"`, so the same zip uploads through either slot. That makes four version sites: `SKILL.md` metadata, both `.claude-plugin/plugin.json` files, and the root `plugin.json`. Bump them together; `package-skill.py check` fails if they disagree.
 
 ## Consequences
 

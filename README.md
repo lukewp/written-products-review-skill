@@ -35,7 +35,7 @@ Stages 1–3 load a style ruleset chosen in the brief: **General** (Smart Brevit
 
 ## Install
 
-**On claude.ai or the Claude desktop app, upload the zip.** Download `written-products-review.zip` from the latest [skill-check run's artifacts](https://github.com/lukewp/written-products-review-skill/actions/workflows/skill-check.yml) (or build it: `python3 scripts/package-skill.py build`), then go to Customize → Skills → upload. As of October 2026, skills installed through plugin sync on claude.ai arrive as `SKILL.md` alone, without their `references/` folder, and the skill cannot run its stages (ADR 0002). The skill's Step 0 detects this and says so.
+**On claude.ai or the Claude desktop app, upload the zip.** Download `written-products-review.zip` from the latest [skill-check run's artifacts](https://github.com/lukewp/written-products-review-skill/actions/workflows/skill-check.yml) (or build it: `python3 scripts/package-skill.py build`), then upload it, with no unzipping or editing. Either upload slot accepts it: Customize → Skills, or Claude's plugin uploader. The plugin uploader needs a plugin manifest, so the zip carries one (`skills/written-products-review/.claude-plugin/plugin.json`, with `"skills": "./"`), and the folder's own `SKILL.md` is the plugin's only skill. As of October 2026, skills installed through plugin sync on claude.ai arrive as `SKILL.md` alone, without their `references/` folder, and the skill cannot run its stages (ADR 0002). The skill's Step 0 detects this and says so.
 
 **ChatGPT desktop, Codex, and the OpenAI API** read the same skill format. Copy `skills/written-products-review/` into `~/.codex/skills/`, install it as a plugin (the root `plugin.json` is in the portable format), or upload the zip to the OpenAI Skills API.
 
@@ -68,12 +68,12 @@ The checklist stays canonical at the repo root (ADR 0001). `sync` copies it into
 
 ## Status
 
-**v6 implemented; validation in progress.** The skill is structurally complete — `SKILL.md` plus all twelve stage files — and derives from checklist v6. It is being validated against a corpus of real documents, and the checklist continues to evolve; a v7 is in progress.
+**v6.1 implemented; validation in progress.** The skill is structurally complete — `SKILL.md` plus all twelve stage files — and derives from checklist v6.1. It is being validated against a corpus of real documents, and the checklist continues to evolve; a v7 is in progress.
 
 ## Repo layout
 
 ```
-insights-report-checklist.md   ← the checklist (v6). Canonical. See ADR 0001.
+insights-report-checklist.md   ← the checklist (v6.1). Canonical. See ADR 0001.
 skills/
   written-products-review/
     SKILL.md                     process skeleton, gate protocol, stage index
@@ -84,7 +84,7 @@ skills/
 docs/
   roadmap.md                     milestones and acceptance criteria
   adr/                           architectural decision records
-  checklist-history/             the lineage: v4, v5, v6 as they shipped
+  checklist-history/             the lineage: v4, v5, v6, v6.1 as they shipped
   vision/                        architecture rationale + interactive vision board
 fixtures/                        scaffold for the test corpus
 ```

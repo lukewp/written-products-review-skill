@@ -1,6 +1,6 @@
 # Insights Report Checklist
 
-## DRAFT v6.0 \--3/05/2025 by Luke Peterson 
+## DRAFT v6.1 \--12/07/2026 by Luke Peterson 
 
 # Before reviewing, learn:
 

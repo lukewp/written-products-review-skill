@@ -21,6 +21,10 @@ What it enforces
   4. Portability warnings: harness-specific wording without a fallback.
   5. Packaging: dist/<name>.zip with <name>/ as the top level, the shape both
      claude.ai upload and the OpenAI Skills API expect.
+  6. Version sync: a skill's SKILL.md metadata.version matches the
+     .claude-plugin/plugin.json inside its folder. In a one-skill repo, the root
+     plugin manifests (and any version in a marketplace entry) match it too. In
+     a multi-skill bundle, the root manifests only have to match each other.
 """
 import json
 import re
@@ -161,7 +165,53 @@ def validate_skill(skill_dir):
     files = [p for p in skill_dir.rglob("*") if p.is_file() and p.name not in EXCLUDE]
     if len(files) > MAX_FILES:
         err(f"{where}: {len(files)} files exceeds the {MAX_FILES}-file limit")
-    return name
+    meta = fm.get("metadata")
+    version = meta.get("version") if isinstance(meta, dict) else None
+    return name, version
+
+
+def manifest_versions(path):
+    """(label, version) for a plugin.json's version, or each marketplace entry's."""
+    label = str(path.relative_to(ROOT))
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        err(f"{label}: not valid JSON ({e})")
+        return []
+    if not isinstance(data, dict):
+        return []
+    if path.name == "marketplace.json":
+        return [(f"{label} plugins[{entry.get('name', i)}].version", entry["version"])
+                for i, entry in enumerate(data.get("plugins") or [])
+                if isinstance(entry, dict) and isinstance(entry.get("version"), str)]
+    version = data.get("version")
+    return [(f"{label} version", version)] if isinstance(version, str) else []
+
+
+def check_versions(skills):
+    """Version sites that describe the same release must agree. skills: [(dir, version)]."""
+    def agree(group, sites):
+        sites = [(label, v) for label, v in sites if v]
+        if len({v for _, v in sites}) > 1:
+            listing = "; ".join(f"{label} = {v}" for label, v in sites)
+            err(f"version mismatch in {group}: {listing}. Bump them together.")
+
+    def skill_site(d, v):
+        return (f"skills/{d.name}/SKILL.md metadata.version", v)
+
+    for d, v in skills:
+        own = d / ".claude-plugin" / "plugin.json"
+        agree(f"skill '{d.name}'", [skill_site(d, v)] + (manifest_versions(own) if own.exists() else []))
+
+    root = []
+    for rel in (".claude-plugin/plugin.json", "plugin.json",
+                ".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json"):
+        if (ROOT / rel).exists():
+            root += manifest_versions(ROOT / rel)
+    if len(skills) == 1:
+        agree("the repo's only skill and its root manifests", [skill_site(*skills[0])] + root)
+    else:
+        agree("the root plugin manifests", root)
 
 
 def load_spec():
@@ -200,7 +250,10 @@ def skill_dirs():
 
 
 def check():
-    names = [validate_skill(d) for d in skill_dirs()]
+    dirs = skill_dirs()
+    results = [validate_skill(d) for d in dirs]
+    names = [name for name, _ in results]
+    check_versions([(d, version) for d, (_, version) in zip(dirs, results)])
     check_sync()
     for w in warnings:
         print(f"warning: {w}")
